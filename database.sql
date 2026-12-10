@@ -1,0 +1,17 @@
+CREATE DATABASE IF NOT EXISTS employee_db;
+USE employee_db;
+
+CREATE TABLE IF NOT EXISTS employees (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(150) NOT NULL UNIQUE,
+  phone VARCHAR(20),
+  department VARCHAR(100) NOT NULL,
+  designation VARCHAR(100) NOT NULL,
+  salary DECIMAL(10,2) NOT NULL,
+  joining_date DATE NOT NULL
+);
+
+CREATE USER IF NOT EXISTS 'emp_user'@'localhost' IDENTIFIED BY 'emp1234';
+GRANT ALL PRIVILEGES ON employee_db.* TO 'emp_user'@'localhost';
+FLUSH PRIVILEGES;
